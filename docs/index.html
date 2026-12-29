@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sagrada Família mascot build</title>
+<meta name="claude:search" content="A photorealistic 3D scene of the Sagrada Família in Barcelona, being built by plush coral Claude mascots in hard hats. Path-traced photographs are projected onto a detailed model, so the picture stays lifelike while you drag to look around. Jump between six camera views, tap a mascot to make it cheer, or open the full-quality photo of each view; an architectural visualisation and miniature-style diorama.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--stone:#f1e6d0;--ink:#2a1d12;--clay:#c4562f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#4d6a92;color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif}
+canvas#c,#still,#poster,#lens{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas#c{touch-action:none;cursor:grab}canvas#c:active{cursor:grabbing}
+#poster img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+#poster,#still{transition:opacity .9s}
+#still{opacity:0;pointer-events:none;object-fit:contain;background:#1d1712;transition-duration:.4s}
+#still.on{opacity:1}
+#poster.off{opacity:0;pointer-events:none}
+#lens{pointer-events:none;background:radial-gradient(ellipse 75% 75% at 50% 50%,#0000 55%,#0a0f1c38 100%)}
+header{position:fixed;left:20px;top:16px;max-width:min(640px,calc(100% - 40px));pointer-events:none;color:#fff;text-shadow:0 1px 14px #14284a99,0 0 2px #14284a66}
+h1{font:400 clamp(32px,4.6vw,48px)/1.05 Federo,Georgia,serif;margin:0}
+header p{margin:6px 0 0}
+nav{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+button{font:600 15px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 15px;border:0;border-radius:4px;background:var(--stone);color:var(--ink);cursor:pointer}
+button:hover{background:#fff}button[aria-pressed=true]{background:var(--ink);color:var(--stone);box-shadow:0 0 0 1px #f1e6d059}
+#photo[aria-pressed=true]{background:var(--clay);color:#fff}
+@media(prefers-reduced-motion:no-preference){button.wait{animation:wait .7s ease-in-out infinite alternate}}@keyframes wait{to{background:#6d5038}}
+button:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.gap{width:10px}
+#load{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:min(320px,calc(100% - 40px));background:var(--stone);border-radius:4px;padding:10px 14px}
+#load i{display:block;height:6px;background:#d8c8a8;margin-top:8px}#load b{display:block;height:100%;width:0;background:var(--clay)}
+[hidden]{display:none!important}
+@media(max-width:560px){button{padding:0 11px;font-size:14px}.gap{display:none}}
+</style></head><body>
+<canvas id="c" aria-label="Interactive 3D view of the Sagrada Família under construction"></canvas>
+<picture id="poster"><source media="(max-aspect-ratio:2/3)" srcset="poster-tall.webp"><img src="poster-wide.webp" alt="Claude mascots building the Sagrada Família, seen across a pond"></picture>
+<div id="lens"></div>
+<img id="still" alt="">
+<header><h1>Sagrada Família</h1><p id="hint">The mascots are still building. Drag to look around, tap one to cheer it on.</p></header>
+<div id="load" role="status"><span id="msg">Delivering stone</span><i><b id="bar"></b></i></div>
+<nav id="nav" aria-label="Views"></nav>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>
