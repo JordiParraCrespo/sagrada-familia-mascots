@@ -6,9 +6,8 @@ Plush Claude mascots in hard hats building the Sagrada Família in Barcelona: an
 
 [![The mascots on the pond in front of the basilica](pictures/small/opening-view.jpg)](pictures/opening-view.jpg)
 
-| | |
-|---|---|
 | [![A mascot carving a stone lion](pictures/small/mason.jpg)](pictures/mason.jpg) | [![Lunch on a hanging steel beam, with the towers behind](pictures/small/beam-and-towers.jpg)](pictures/beam-and-towers.jpg) |
+|---|---|
 | [![Mascots around the white cross on top of the highest tower](pictures/small/crown-from-behind.jpg)](pictures/crown-from-behind.jpg) | [![The basilica from above, against the sun](pictures/small/city-against-the-sun.jpg)](pictures/city-against-the-sun.jpg) |
 
 ## Run it on your computer
