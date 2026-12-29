@@ -1,0 +1,24 @@
+// tries the controls: node act.cjs [W H]
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');
+const [,,W='900',H='560',still='']=process.argv,root=path.join(__dirname,'out');
+for(const f of['app.js','shaders.js'])fs.readFileSync(path.join(root,f),'utf8').split('\n').forEach((l,i)=>{const m=l.match(/(^|[^:'"])\/\/ .*/);if(m&&/\w+ ?=[^>].*;|;\s*$/.test(m[0]))console.log('CODE SWALLOWED BY COMMENT?',f,i+1,m[0].slice(0,160))});
+for(const f of['app.js','shaders.js'])require('child_process').execFileSync('node',['--input-type=module','--check'],{input:fs.readFileSync(path.join(root,f)),stdio:['pipe','inherit','inherit']}); // syntax first
+const ty={'.html':'text/html','.js':'text/javascript','.json':'application/json','.jpg':'image/jpeg','.webp': 'image/webp', '.png': 'image/png'};
+const srv=http.createServer((q,r)=>{const f=path.join(root,q.url==='/'?'index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':ty[path.extname(f)]});r.end(fs.readFileSync(f))}).listen(0,async()=>{
+ const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const cx=await b.newContext({viewport:{width:+W,height:+H},reducedMotion:still?'reduce':'no-preference',hasTouch:+W<600});const p=await cx.newPage();let bad=0;
+ p.on('console',m=>{if(m.type()=='error'&&!/ERR_FAILED/.test(m.text())){bad++;console.log(m.type(),m.text().slice(0,300))}});p.on('pageerror',e=>{bad++;console.log('PE',e.stack.slice(0,600))});
+ await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(__dirname,'../../w/node_modules/three',r.request().url().split('three@0.170.0/')[1]))}));await p.route('https://fonts.*/**',r=>r.abort());
+ const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',n,x)};
+ await p.goto('http://localhost:'+srv.address().port+'/#beam');await p.waitForFunction('self.ready',null,{timeout:170000});await p.evaluate('dbg.set(.35)');
+ ok('opens at the view in the address',await p.getAttribute('#v-beam','aria-pressed')=='true');
+ ok('poster fades',(await p.getAttribute('#poster','class'))=='off');
+ await p.evaluate("dbg.go('beam')");await p.waitForTimeout(1500);
+ const pt=await p.evaluate(()=>{dbg.draw();const c=dbg.crew(),q=c.map((m,i)=>{const v=m.c.clone().project(dbg.camera);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,i,m.g===2&&m.pose!=='x'?Math.hypot(v.x,v.y):9]}).sort((a,b)=>a[3]-b[3]);return q[0].slice(0,3)});
+ await p.mouse.click(pt[0],pt[1]);await p.waitForFunction('dbg.crew().some(m=>m.joy>0)',null,{timeout:8000}).catch(()=>{});await p.waitForTimeout(300);const j=await p.evaluate(()=>[dbg.crew().filter(m=>m.joy>0).length,dbg.clock()]);ok('tapped mascot cheers',j[0]==1,JSON.stringify([pt,j]));
+ const lab=await p.textContent('#motion');if(lab=='Pause work')await p.click('#motion');const c1=await p.evaluate('dbg.clock()');await p.waitForTimeout(1200);ok('pause stops the work',c1===await p.evaluate('dbg.clock()')&&await p.textContent('#motion')=='Resume work');await p.click('#motion');await p.waitForTimeout(1200);ok('resume',c1<await p.evaluate('dbg.clock()'));
+ await p.click('#photo');ok('photo shows',/on/.test(await p.getAttribute('#still','class')),await p.getAttribute('#still','src'));await p.click('#v-facade');ok('photo follows the view',/facade/.test(await p.getAttribute('#still','src')));await p.click('#photo');ok('photo hides',!/on/.test(await p.getAttribute('#still','class')));
+ const x0=await p.evaluate('dbg.camera.position.toArray()');await p.click('#v-city');ok('button sets address',/#city/.test(p.url())&&await p.getAttribute('#v-city','aria-pressed')=='true');await p.waitForTimeout(7000);const x1=await p.evaluate('dbg.camera.position.toArray()');ok('camera travels',still||Math.hypot(x0[0]-x1[0],x0[1]-x1[1],x0[2]-x1[2])>5,x1.map(v=>v.toFixed(0)).join());
+ await p.waitForFunction('dbg.controls.enabled',null,{timeout:60000});await p.mouse.move(W/2,H/3);await p.mouse.down();await p.mouse.move(W/2+160,H/3,{steps:4});await p.mouse.up();await p.waitForTimeout(1500);const x2=await p.evaluate('dbg.camera.position.toArray()');ok('drag turns the view',Math.hypot(x1[0]-x2[0],x1[1]-x2[1])>5,x2.map(v=>v.toFixed(0)).join());
+ await p.goto(p.url().replace(/#.*/,'#mason'));await p.waitForTimeout(500);ok('address change moves the view',await p.getAttribute('#v-mason','aria-pressed')=='true');
+ const over=await p.evaluate(()=>[document.documentElement.scrollWidth>innerWidth,[...document.querySelectorAll('button')].filter(b=>{const r=b.getBoundingClientRect();return r.height<44||r.right>innerWidth||r.bottom>innerHeight}).length]);ok('nothing overflows, buttons at least 44 px',!over[0]&&!over[1],JSON.stringify(over));
+ console.log(bad?bad+' problems':'all good');await b.close();srv.close()});

@@ -45,6 +45,7 @@ The scene was modelled with Python scripts in Blender and path-traced with Cycle
 | `docs/photo-*.jpg` | The seven full stills behind the **Photo** button |
 | `docs/*.json` | Geometry of the church, the city, the mascots, the traffic and the visitors |
 | `pictures/` | Pictures of the page on a computer and on a phone |
+| [`source/`](source) | The scripts that built the scene in Blender, developed the photographs and tested the page |
 
 ## Put it on the web
 

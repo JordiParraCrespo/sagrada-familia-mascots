@@ -1,0 +1,7 @@
+// how every part of every toy is turned and where it is, as the page works it out -> turn.json   ROOT=out node turnout.cjs
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');const root=path.join(__dirname,process.env.ROOT||'out'),ty={'.html':'text/html','.js':'text/javascript','.json':'application/json','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png'};
+const srv=http.createServer((q,r)=>{const f=path.join(root,q.url==='/'?'index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':ty[path.extname(f)]||'text/plain'});r.end(fs.readFileSync(f))}).listen(0,async()=>{
+ const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:400,height:300}});
+ await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(__dirname,'../../w/node_modules/three',r.request().url().split('three@0.170.0/')[1]))}));await p.route('https://fonts.*/**',r=>r.abort());
+ await p.goto('http://localhost:'+srv.address().port+'/');await p.waitForFunction('self.dbg&&dbg.U.tTurn.value',null,{timeout:170000});const a=await p.evaluate(()=>[...dbg.U.tTurn.value.image.data].map(v=>+v.toFixed(6)));
+ fs.writeFileSync(path.join(__dirname,'turn.json'),JSON.stringify(a));console.log(a.length,'numbers');await b.close();srv.close()});

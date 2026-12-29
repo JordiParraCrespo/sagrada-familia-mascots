@@ -1,0 +1,15 @@
+# downloads and libraries
+/assets/
+/w/
+__pycache__/
+
+# working files and results of the scripts
+/source/*
+!/source/*.py
+!/source/*.sh
+!/source/*.md
+!/source/*.on
+!/source/go_*
+!/source/web/
+/source/web/*
+!/source/web/*.cjs
