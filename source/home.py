@@ -1,7 +1,7 @@
 # home views on a wide screen against the path-traced photographs: home.py TAG_A TAG_B views…
 import sys,cv2,json,numpy as np,os
 from PIL import Image
-D='./web/';m=json.load(open(D+'out/scene.json'));V={v['id']:v for v in m['views']};g=lambda i,s=1.3:cv2.GaussianBlur(i,(0,0),s)
+D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'web','');m=json.load(open(D+'out/scene.json'));V={v['id']:v for v in m['views']};g=lambda i,s=1.3:cv2.GaussianBlur(i,(0,0),s)
 for n in sys.argv[3:]:
     v=dict(V[n]);A=1.6;hh=v['top']-v['b'];h2=hh;m0=(v['top']+v['b'])/2
     if A*hh/2<v['hx']:h2=2*v['hx']/A
