@@ -25,7 +25,7 @@ def model(a,res='1k'):
     return J
 T='''medieval_blocks_03 seaworn_sandstone_brick stone_brick_wall_001 sandstone_blocks_08 stone_tile_wall white_sandstone_blocks_02 rock_face_03 worn_rock_natural_01 defense_wall_02 concrete_wall_007 brushed_concrete concrete_layers_02 grey_plaster_02 grey_plaster_03 rough_plasterbrick_05 yellow_plaster white_plaster_02 beige_wall_002 clay_roof_tiles_02 red_plaster_weathered square_concrete_pavers aerial_asphalt_01 asphalt_07 patterned_concrete_pavers concrete_tiles_02 large_square_pattern_01 park_dirt sandy_gravel_02 gravel_floor leafy_grass forrest_ground_01 raw_plank_wall brown_planks_09 weathered_brown_planks bark_willow_02 bark_brown_02 rusty_metal_02 rust_coarse_01 blue_metal_plate corrugated_iron hessian_230 rough_linen'''.split()
 M='''gothic_statue jacaranda_tree tree_small_02 island_tree_01 island_tree_02 shrub_02 fern_02 grass_medium_01 grass_medium_02 weed_plant_02 periwinkle_plant trowel_01 cross_pein_hammer sledgehammer_01 cement_bag street_lamp_01 covered_car wooden_crate_01 Barrel_01 exterior_aircon_unit potted_plant_01 lion_head namaqualand_boulder_02 rock_moss_set_01 wooden_ladder metal_toolbox Megaphone_01 modular_street_seating concrete_road_barrier_02 picke_dirty_01'''.split()
-J=[('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/16k/kloofendal_48d_partly_cloudy_puresky_16k.hdr','hdr/sky_16k.hdr'),
+J=[('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/16k%2B/table_mountain_1_puresky_16k.hdr','hdr/sky_16k.hdr'),
    ('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/table_mountain_1_puresky_8k.hdr','hdr/sky_8k.hdr')]
 def safe(f,a):
     try:return f(a)
